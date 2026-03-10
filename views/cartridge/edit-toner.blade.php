@@ -16,7 +16,7 @@
             <form action="{{ url('/update-toner/'.$toner->id) }}" method="POST">
                 @csrf
                 <div class="row mb-3">
-                    <div class="col-md-3">
+                    <div class="col-md-4">
                         <label for="printer_model_no">Printer Model No.</label>
                         <select id="printer_model_no" name="printer_model_no" class="form-select" required>
                             <option value="">Select Model No</option>
@@ -36,7 +36,7 @@
                         </select>
                     </div>
 
-                    <div class="col-md-3">
+                    <div class="col-md-4">
                         <label for="toner_model_no">Toner Model No.</label>
                         <select id="toner_model_no" name="toner_model_no" class="form-select" required>
                             <option value="">Select Toner Model</option>
@@ -44,26 +44,22 @@
                         </select>
                     </div>
 
-                    <div class="col-md-3">
-                        <label for="receiving_date" class="form-label">Rec Date</label>
+                    <div class="col-md-4">
+                        <label for="receiving_date" class="form-label">Recieving Date</label>
                         <input type="date" name="receiving_date" id="receiving_date" class="form-control" value="{{ $toner->receiving_date->format('Y-m-d'); }}" required>
                     </div>
-                    <div class="col-md-3">
-                        <label for="entry_date" class="form-label">Entry Date</label>
-                        <input type="date" name="entry_date" id="entry_date" class="form-control" value="{{ $toner->entry_date->format('Y-m-d'); }}" required>
-                    </div>
 
-                    <div class="col-md-3">
+                    <div class="col-md-4">
                         <label for="vendor_name" class="form-label">Vendor Name</label>
                         <input type="text" name="vendor_name" id="vendor_name" class="form-control" value="{{ $toner->vendor_name }}" required>
                     </div>
 
-                    <div class="col-md-3">
+                    <div class="col-md-4">
                         <label for="purchase_date" class="form-label">Purchase Date</label>
                         <input type="date" name="purchase_date" id="purchase_date" class="form-control" value="{{ $toner->purchase_date->format('Y-m-d'); }}" required>
                     </div>
 
-                    <div class="col-md-3">
+                    <div class="col-md-4">
                         <label for="quantity" class="form-label">Quantity</label>
                         <input type="number" name="quantity" id="quantity" class="form-control" min="1" value="{{ $toner->quantity }}" required>
                     </div>

@@ -27,14 +27,12 @@ class TonerStockController extends Controller
             'printer_model_no' => 'required|string|max:255',
             'toner_model_no' => 'required|string|max:255',
             'receiving_date' => 'required|date',
-            'entry_date' => 'required|date',
             'vendor_name' => 'required|string|max:255',
             'purchase_date' => 'required|date',
             'quantity' => 'required|integer|min:1',
         ]);
-        $validatedData['user_id'] = Auth::user()->id;
+        $validatedData['entry_date'] = now();
         Toner::create($validatedData);
-
         return redirect()->route('toners')->with('success', 'Toner record added successfully!');
     }
     public function editToner($toner_id)
@@ -49,7 +47,6 @@ class TonerStockController extends Controller
             'printer_model_no' => 'nullable|string|max:255',
             'toner_model_no' => 'nullable|string|max:255',
             'receiving_date' => 'nullable|date',
-            'entry_date' => 'nullable|date',
             'vendor_name' => 'nullable|string|max:255',
             'purchase_date' => 'nullable|date',
             'quantity' => 'nullable|integer|min:1',

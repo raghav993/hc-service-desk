@@ -38,10 +38,10 @@
                             <td>{{ $loop->iteration }}</td>
                             <td>{{ $toner->printer_model_no }}</td>
                             <td>{{ $toner->toner_model_no }}</td>
-                            <td>{{ $toner->receiving_date }}</td>
-                            <td>{{ $toner->entry_date }}</td>
+                            <td>{{ $toner->receiving_date->format('d-m-y') }}</td>
+                            <td>{{ $toner->entry_date->format('d-m-y') }}</td>
                             <td>{{ $toner->vendor_name }}</td>
-                            <td>{{ $toner->purchase_date }}</td>
+                            <td>{{ $toner->purchase_date->format('d-m-y') }}</td>
                             <td>{{ $toner->quantity }}</td>
                             <td>
                                 <a href="{{ url('edit-toner/'.$toner->id) }}" class="btn btn-primary btn-sm">
@@ -62,7 +62,7 @@
                     </tbody>
                 </table>
                 <a href="{{ url('toner-dashboard') }}" class="btn btn-secondary btn-sm">
-                    <i class="fa-solid fa-arrow-left"></i>Toner Dashboard
+                    <i class="fa-solid fa-arrow-left me-2"></i>Toner Dashboard
                 </a>
             </div>
         </div>

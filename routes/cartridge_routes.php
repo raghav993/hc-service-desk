@@ -12,6 +12,7 @@ Route::middleware(['auth'])->group(function () {
   Route::get('/cartridge-ticket', [TonerController::class, 'cartridgeTicketForm'])->name('cartridge-ticket');
   Route::post('/cartridge-ticket', [TonerController::class, 'cartridgeTicketStore'])->name('cartridge-ticket.store');
   Route::get('/toner/requests', [TonerController::class, 'tonerRequests'])->name('toner-requests');
+  Route::get('/toner/closed-requests', [TonerController::class, 'tonerClosedRequests'])->name('toner-closed-requests');
   Route::post('/toner/requests-assign', [TonerController::class, 'tonerRequestsAssign'])->name('toner-requests-assign');
 
 
@@ -20,7 +21,7 @@ Route::middleware(['auth'])->group(function () {
   Route::post('/store-toner', [TonerStockController::class, 'storeToner'])->name('store-toner');
   Route::get('/edit-toner/{toner_id}', [TonerStockController::class, 'editToner'])->name('edit-toner');
   Route::post('/update-toner/{toner_id}', [TonerStockController::class, 'updateToner'])->name('update-toner');
-  Route::get('/delete-toner/{id}', [TonerStockController::class, 'destroy'])->name('delete-toner');
+  Route::delete('/delete-toner/{id}', [TonerStockController::class, 'destroy'])->name('delete-toner');
 
 
 });
