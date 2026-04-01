@@ -8,77 +8,61 @@
     <div class="panel-body">
         <h4 class="panel-title mt-4">Toner Request Refill and Stock Management</h4>
         <div class="row">
-            <!-- Toner Requests -->
             <div class="col-md-3">
-                <div class="widget widget-stats bg-blue">
+                <div class="widget widget-stats bg-primary">
                     <div class="stats-icon"><i class="fa fa-print"></i></div>
                     <div class="stats-info">
-                        <h4>Toner Requests</h4>
+                        <h4>Total Toner Requests</h4>
                         <p>{{ $total_tickets }}</p>
                     </div>
                     <div class="stats-link">
-                        <a href="{{ url('toner/requests') }}">View Detail <i class="fa fa-arrow-alt-circle-right"></i></a>
+                        <a href="{{ url('toner/all-requests') }}">View Details <i class="fa fa-arrow-circle-right"></i></a>
                     </div>
                 </div>
             </div>
 
-            <!-- Completed Refills -->
             <div class="col-md-3">
-                <div class="widget widget-stats bg-purple">
-                    <div class="stats-icon"><i class="fa fa-circle-check"></i></div>
+                <div class="widget widget-stats bg-success">
+                    <div class="stats-icon"><i class="fa fa-check-circle"></i></div>
                     <div class="stats-info">
-                        <h4>Refill Completed</h4>
+                        <h4>Closed Requests</h4>
                         <p>{{ $total_closed_tickets }}</p>
                     </div>
                     <div class="stats-link">
-                        <a href="{{ url('toner/closed-requests') }}">View Detail <i class="fa fa-arrow-alt-circle-right"></i></a>
+                        <a href="{{ url('toner/closed-requests') }}">View Details <i class="fa fa-arrow-circle-right"></i></a>
                     </div>
                 </div>
             </div>
+
             <div class="col-md-3">
-                <div class="widget widget-stats bg-blue">
-                    <div class="stats-icon"><i class="fa fa-plus-circle"></i></div>
+                <div class="widget widget-stats bg-info">
+                    <div class="stats-icon"><i class="fa fa-boxes"></i></div>
                     <div class="stats-info">
-                        <h4>Manage Toner Stock</h4>
+                        <h4>Total Toners</h4>
                         <p>{{ $total_toners }}</p>
                     </div>
                     <div class="stats-link">
-                        <a href="{{ url('/toners') }}">View Detail <i class="fa fa-arrow-alt-circle-right"></i></a>
+                        <a href="{{ url('/all-stock') }}">Manage Stock <i class="fa fa-arrow-circle-right"></i></a>
                     </div>
                 </div>
             </div>
-            <div class="col-md-3">
-                @php
-                if($total_toners < 7){
-                    $status_class='bg-danger' ;
-                    $status_text='Low' ;
-                    $status_icon='<i class="fa fa-exclamation-triangle"></i>' ;
-                    } elseif($total_toners>= 7 && $total_toners <= 15){
-                        $status_class='bg-warning' ;
-                        $status_text='Average' ;
-                        $status_icon='<i class="fa fa-exclamation-circle"></i>' ;
-                        } else {
-                        $status_class='bg-success' ;
-                        $status_text='Good / High' ;
-                        $status_icon='<i class="fa fa-check-circle"></i>' ;
-                        }
-                        @endphp
 
-                        <div class="widget widget-stats {{ $status_class }}">
-                        <div class="stats-icon">{!! $status_icon !!}</div>
-                        <div class="stats-info">
-                            <h4>Stock Status</h4>
-                            <p>{{ $total_toners }} - {{ $status_text }}</p>
-                        </div>
-                        <div class="stats-link">
-                            <a href="#">View Stock <i class="fa fa-arrow-alt-circle-right"></i></a>
-                        </div>
+            <div class="col-md-3">
+                <div class="widget widget-stats bg-warning">
+                    <div class="stats-icon"><i class="fa fa-boxes"></i></div>
+                    <div class="stats-info">
+                        <h4>Stock Report</h4>
+                        <p>All Transactions</p>
+                    </div>
+                    <div class="stats-link">
+                         <a href="{{ url('/toner-transactions') }}">View Reports <i class="fa fa-arrow-circle-right"></i></a>
+                    </div>
+                </div>
             </div>
+
+           
         </div>
     </div>
-
-</div>
-</div>
 </div>
 @endsection
 @push('scripts')

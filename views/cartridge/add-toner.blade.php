@@ -44,22 +44,10 @@
                     </div>
 
                     <div class="col-md-4">
-                        <label for="receiving_date" class="form-label">Recieving Date</label>
-                        <input type="date" name="receiving_date" id="receiving_date" class="form-control" required>
-                    </div>
-                    <div class="col-md-4">
                         <label for="vendor_name" class="form-label">Vendor Name</label>
                         <input type="text" name="vendor_name" id="vendor_name" class="form-control" required>
                     </div>
 
-                    <div class="col-md-4">
-                        <label for="purchase_date" class="form-label">Purchase Date</label>
-                        <input type="date" name="purchase_date" id="purchase_date" class="form-control" required>
-                    </div>
-                    <div class="col-md-4">
-                        <label for="quantity" class="form-label">Quantity</label>
-                        <input type="number" name="quantity" id="quantity" class="form-control" min="1" required>
-                    </div>
                 </div>
 
                 <button type="submit" class="btn btn-primary"><i class="fa-solid fa-save"></i> Save Toner</button>

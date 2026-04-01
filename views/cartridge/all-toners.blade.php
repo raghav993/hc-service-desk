@@ -24,10 +24,7 @@
                             <th>SN.</th>
                             <th>Printer Model No.</th>
                             <th>Toner Model No.</th>
-                            <th>Recieving Date</th>
-                            <th>Entry Date</th>
                             <th>Vendor Name</th>
-                            <th>Purchase Date</th>
                             <th>Quantity</th>
                             <th>Action</th>
                         </tr>
@@ -38,11 +35,8 @@
                             <td>{{ $loop->iteration }}</td>
                             <td>{{ $toner->printer_model_no }}</td>
                             <td>{{ $toner->toner_model_no }}</td>
-                            <td>{{ $toner->receiving_date->format('d-m-y') }}</td>
-                            <td>{{ $toner->entry_date->format('d-m-y') }}</td>
                             <td>{{ $toner->vendor_name }}</td>
-                            <td>{{ $toner->purchase_date->format('d-m-y') }}</td>
-                            <td>{{ $toner->quantity }}</td>
+                            <td> {{$toner->quantity }}</td>
                             <td>
                                 <a href="{{ url('edit-toner/'.$toner->id) }}" class="btn btn-primary btn-sm">
                                     <i class="fa-solid fa-pen-to-square"></i>

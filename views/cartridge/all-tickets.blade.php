@@ -1,6 +1,7 @@
 @extends('layouts.default')
 @section('title', 'All Tickets')
 @section('content')
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <div class="panel">
     @if(Session::has('success'))
     <div class="alert alert-success">
@@ -29,7 +30,7 @@
                             <th>Status</th>
                             <th>Closed By</th>
                             <th>Closed Date</th>
-                            <th>Action</th>
+                            <th>Assign To</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -40,15 +41,20 @@
                             <td>{{ $ticket->printer_model_no }}</td>
                             <td>{{ $ticket->toner_model_no }}</td>
                             <td>{{ $ticket->request_date->format('d-m-y') }}</td>
-                            <td>{{ $ticket->status == 'completed' ? 'Completed' : 'Pending' }}</td>
-                            <td>@if($ticket->status == 'closed') {{ $ticket->closed_by }} @else - @endif</td>
+                            <td>@if($ticket->status == 'closed')
+                                <span class="btn btn-success">Closed</span>
+                                @else
+                                <span class="btn btn-danger">Pending</span>
+                                @endif
+                            </td>
+                            <td>{{ $ticket->status== 'closed' ? $ticket->closed_by : '' }}</td>
                             <td>{{ $ticket->close_date ? $ticket->close_date->format('d-m-y') : '' }}</td>
                             <td>
-                                <select class="assign-user form-control" data-request-id="{{ $ticket->id }}" name="assign_user">
-                                    <option value="">Assign User</option>
-                                    <option value="112323">Suraj</option>
-                                    <option value="223232">Pankaj</option>
-                                    <option value="323232">Chetan</option>
+                                <select class="assign-user form-control btn-primary" data-request-id="{{ $ticket->id }}" name="assign_user">
+                                    <option value="">Assign Call</option>
+                                    @foreach ($eng_users as $user)
+                                    <option value="{{ $user->id }}" @if($ticket->closed_by == $user->name) selected @endif >{{ $user->name }}</option>
+                                    @endforeach
                                 </select>
                             </td>
                         </tr>
@@ -74,7 +80,7 @@
             let userId = this.value;
             let requestId = this.dataset.requestId;
             if (userId) {
-                fetch('/toner/requests-assign', {
+                fetch('/toner/all-requests-assign', {
                         method: 'POST',
                         headers: {
                             'Content-Type': 'application/json',
@@ -87,7 +93,27 @@
                     })
                     .then(response => response.json())
                     .then(data => {
-                        alert('User Assigned Successfully');
+                        if (data.success) {
+                            Swal.fire({
+                                icon: 'success',
+                                title: 'Success',
+                                text: 'User Assigned Successfully'
+                            });
+                            location.reload();
+                        } else if (data.low_quantity) {
+
+                            Swal.fire({
+                                icon: 'error',
+                                title: 'Error',
+                                text: 'Toner quantity is low!'
+                            })
+                        } else {
+                            Swal.fire({
+                                icon: 'error',
+                                title: 'Error',
+                                text: 'Something went wrong!'
+                            })
+                        }
                     })
                     .catch(error => console.error(error));
             }

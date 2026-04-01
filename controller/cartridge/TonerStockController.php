@@ -3,10 +3,11 @@
 namespace App\Http\Controllers\indore\cartridge;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Auth;
 use App\Models\indore\cartridge\Toner;
+use App\Models\indore\cartridge\TonerTransaction;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 class TonerStockController extends Controller
 {
@@ -26,10 +27,7 @@ class TonerStockController extends Controller
         $validatedData = $request->validate([
             'printer_model_no' => 'required|string|max:255',
             'toner_model_no' => 'required|string|max:255',
-            'receiving_date' => 'required|date',
             'vendor_name' => 'required|string|max:255',
-            'purchase_date' => 'required|date',
-            'quantity' => 'required|integer|min:1',
         ]);
         $validatedData['entry_date'] = now();
         Toner::create($validatedData);
@@ -43,17 +41,22 @@ class TonerStockController extends Controller
 
     public function updateToner(Request $request, $toner_id)
     {
-        $validatedData = $request->validate([
-            'printer_model_no' => 'nullable|string|max:255',
-            'toner_model_no' => 'nullable|string|max:255',
-            'receiving_date' => 'nullable|date',
-            'vendor_name' => 'nullable|string|max:255',
-            'purchase_date' => 'nullable|date',
-            'quantity' => 'nullable|integer|min:1',
+        // dd($request->all());
+        $request->validate([
+            'quantity' => 'required|integer|min:1',
+            'receiving_date' => 'required|date',
         ]);
-        Toner::find($toner_id)->update($validatedData);
 
-        return redirect()->route('toners')->with('success', 'Toner record added successfully!');
+        TonerTransaction::create([
+            'toner_id' => $toner_id,
+            'type' => 'in',
+            'quantity' => $request->quantity,
+            'purchase_date' => $request->purchase_date,
+            'receiving_date' => $request->receiving_date,
+        ]);
+        Toner::find($toner_id)->update(['quantity' => DB::raw("quantity + {$request->quantity}")]);
+
+        return back()->with('success', 'Stock added successfully');
     }
     public function destroy($id)
     {
@@ -61,5 +64,20 @@ class TonerStockController extends Controller
         $toner->delete();
 
         return redirect()->route('toners')->with('success', 'Record deleted successfully!');
+    }
+
+    public function allStock()
+    {
+        $toners = Toner::all();
+        return view('indore.cartridge.all-stock', compact('toners'));
+    }
+
+    public function allTransactions()
+    {
+        $transactions = TonerTransaction::with('toner')   
+            ->orderBy('created_at', 'desc')               
+            ->get();
+
+        return view('indore.cartridge.transactions', compact('transactions'));   
     }
 }

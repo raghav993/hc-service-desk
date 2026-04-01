@@ -26,9 +26,9 @@
                             <th>Printer Model No.</th>
                             <th>Toner Model No.</th>
                             <th>Requested Date</th>
-                            <th>Status</th>
                             <th>Closed By</th>
                             <th>Closed Date</th>
+                            <th>Closing Remark</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -39,9 +39,9 @@
                             <td>{{ $ticket->printer_model_no }}</td>
                             <td>{{ $ticket->toner_model_no }}</td>
                             <td>{{ $ticket->request_date->format('d-m-y') }}</td>
-                            <td>{{ $ticket->status == 'completed' ? 'Completed' : 'Pending' }}</td>
                             <td>@if($ticket->status == 'closed') {{ $ticket->closed_by }} @else - @endif</td>
                             <td>{{ $ticket->close_date->format('d-m-y') }}</td>
+                            <td>{{ $ticket->closing_remark }}</td>
                         </tr>
                         @empty
                         <tr>

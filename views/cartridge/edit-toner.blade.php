@@ -8,8 +8,21 @@
             {{ Session::get('error') }}
         </div>
         @endif
-        <div class="panel-heading card-bg-color text-white">
-            <h4 class="panel-title"><i class="fa-solid fa-plus"></i> Add Toner</h4>
+        @if(Session::has('success'))
+        <div class="alert alert-success">
+            {{ Session::get('success') }}
+        </div>
+        @endif
+        <div class="panel-heading card-bg-color text-white d-flex justify-content-between align-items-center">
+
+            <h4 class="panel-title mb-0">
+                <i class="fa-solid fa-edit"></i> Update Toner Quantity
+            </h4>
+
+            <a href="{{ url('toner-dashboard') }}" class="btn btn-secondary btn-sm">
+                <i class="fa-solid fa-arrow-left"></i> Back to Dashboard
+            </a>
+
         </div>
 
         <div class="panel-body">
@@ -18,45 +31,27 @@
                 <div class="row mb-3">
                     <div class="col-md-4">
                         <label for="printer_model_no">Printer Model No.</label>
-                        <select id="printer_model_no" name="printer_model_no" class="form-select" required>
-                            <option value="">Select Model No</option>
-                            <option value="HP-LJ-4004dw" {{ $toner->printer_model_no == 'HP-LJ-4004dw' ? 'selected' : '' }}>HP-LJ-4004dw</option>
-                            <option value="HP-LESAR JET-8600/8610/8620" {{ $toner->printer_model_no == 'HP-LESAR JET-8600/8610/8620' ? 'selected' : '' }}>HP-LESAR JET-8600/8610/8620</option>
-                            <option value="HP-LESAR JET-9010 Series" {{ $toner->printer_model_no == 'HP-LESAR JET-9010 Series' ? 'selected' : '' }}>HP-LESAR JET-9010 Series</option>
-                            <option value="HP-LJMFP-M-72630" {{ $toner->printer_model_no == 'HP-LJMFP-M-72630' ? 'selected' : '' }}>HP-LJMFP-M-72630</option>
-                            <option value="Canon-LBP162dw" {{ $toner->printer_model_no == 'Canon-LBP162dw' ? 'selected' : '' }}>Canon-LBP162dw</option>
-                            <option value="Kyocera-Ecosys- M-4125idn" {{ $toner->printer_model_no == 'Kyocera-Ecosys- M-4125idn' ? 'selected' : '' }}>Kyocera-Ecosys- M-4125idn</option>
-                            <option value="Kyocera-Ecosys-FS6525" {{ $toner->printer_model_no == 'Kyocera-Ecosys-FS6525' ? 'selected' : '' }}>Kyocera-Ecosys-FS6525</option>
-                            <option value="Kyocera-2235dn" {{ $toner->printer_model_no == 'Kyocera-2235dn' ? 'selected' : '' }}>Kyocera-2235dn</option>
-                            <option value="Sharp-AR-6026NV" {{ $toner->printer_model_no == 'Sharp-AR-6026NV' ? 'selected' : '' }}>Sharp-AR-6026NV</option>
-                            <option value="Toshiba e-studio 2829A DM" {{ $toner->printer_model_no == 'Toshiba e-studio 2829A DM' ? 'selected' : '' }}>Toshiba e-studio 2829A DM</option>
-                            <option value="K.M.Bizhub-423" {{ $toner->printer_model_no == 'K.M.Bizhub-423' ? 'selected' : '' }}>K.M.Bizhub-423</option>
-                            <option value="K.M.Bizhub-554e" {{ $toner->printer_model_no == 'K.M.Bizhub-554e' ? 'selected' : '' }}>K.M.Bizhub-554e</option>
-                            <option value="K.M.Bizhub-958" {{ $toner->printer_model_no == 'K.M.Bizhub-958' ? 'selected' : '' }}>K.M.Bizhub-958</option>
-                        </select>
+                        <input type="text" name="printer_model_no" id="printer_model_no" class="form-control" value="{{ $toner->printer_model_no }}" readonly>
                     </div>
 
                     <div class="col-md-4">
                         <label for="toner_model_no">Toner Model No.</label>
-                        <select id="toner_model_no" name="toner_model_no" class="form-select" required>
-                            <option value="">Select Toner Model</option>
-                            <option value="{{ $toner->toner_model_no }}" selected>{{ $toner->toner_model_no }}</option>
-                        </select>
+                        <input type="text" name="toner_model_no" id="toner_model_no" class="form-control" value="{{ $toner->toner_model_no }}" readonly>
                     </div>
 
                     <div class="col-md-4">
                         <label for="receiving_date" class="form-label">Recieving Date</label>
-                        <input type="date" name="receiving_date" id="receiving_date" class="form-control" value="{{ $toner->receiving_date->format('Y-m-d'); }}" required>
+                        <input type="date" name="receiving_date" id="receiving_date" class="form-control" value="" required>
                     </div>
 
                     <div class="col-md-4">
                         <label for="vendor_name" class="form-label">Vendor Name</label>
-                        <input type="text" name="vendor_name" id="vendor_name" class="form-control" value="{{ $toner->vendor_name }}" required>
+                        <input type="text" name="vendor_name" id="vendor_name" class="form-control" value="{{ $toner->vendor_name }}" readonly>
                     </div>
 
                     <div class="col-md-4">
                         <label for="purchase_date" class="form-label">Purchase Date</label>
-                        <input type="date" name="purchase_date" id="purchase_date" class="form-control" value="{{ $toner->purchase_date->format('Y-m-d'); }}" required>
+                        <input type="date" name="purchase_date" id="purchase_date" class="form-control" value="" required>
                     </div>
 
                     <div class="col-md-4">
@@ -117,6 +112,5 @@
             });
         }
     });
-    
 </script>
 @endpush
